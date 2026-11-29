@@ -1,13 +1,34 @@
-import React, { useState } from 'react'
-import { Send, CheckCircle2, Copy, ShieldCheck, ArrowUpRight } from 'lucide-react'
+import React, { useState, useRef, useEffect } from 'react'
 import { sound } from '../utils/soundEngine'
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_KEY || '9a29d7e2-d3fa-459e-ba2e-b2d1fa71a7b8'
+const WHATSAPP_URL =
+  'https://wa.me/201111907478?text=Hi%20Nasr%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect.'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/nasr-elshamekh-b05561294/'
 
 export function ContactSection({ onScrollTop }) {
   const [copied, setCopied] = useState(false)
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [botcheck, setBotcheck] = useState(false)
   const [status, setStatus] = useState(null)
+  const [statusType, setStatusType] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
+  const [errorDetail, setErrorDetail] = useState('')
   const [transmitting, setTransmitting] = useState(false)
   const [transmittingProgress, setTransmittingProgress] = useState(0)
+
+  const progressTimerRef = useRef(null)
+  const resetTimerRef = useRef(null)
+  const abortRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      clearInterval(progressTimerRef.current)
+      clearTimeout(resetTimerRef.current)
+      abortRef.current?.abort()
+    }
+  }, [])
 
   const handleCopy = () => {
     navigator.clipboard.writeText('nasrelshamekh@gmail.com')
@@ -16,30 +37,91 @@ export function ContactSection({ onScrollTop }) {
     setTimeout(() => setCopied(false), 3000)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!formData.name || !formData.email || !formData.message) return
+    if (transmitting) return
+
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const message = formData.message.trim()
+    if (!name || !email || !message) return
+
+    // Honeypot triggered — ignore bot submissions silently
+    if (botcheck) return
+
+    clearInterval(progressTimerRef.current)
+    clearTimeout(resetTimerRef.current)
+    abortRef.current?.abort()
 
     sound.play('click')
     setTransmitting(true)
-    setStatus('SENDING MESSAGE...')
+    setStatusType('sending')
+    setStatus('TRANSMITTING TO INBOX...')
+    setErrorDetail('')
+    setTransmittingProgress(15)
 
-    let p = 0
-    const interval = setInterval(() => {
-      p += 20
-      setTransmittingProgress(p)
-      sound.play('packet')
-      if (p >= 100) {
-        clearInterval(interval)
-        setTimeout(() => {
-          sound.play('accessGranted')
-          setStatus('MESSAGE DELIVERED — THANK YOU')
-          setTransmitting(false)
-          setFormData({ name: '', email: '', message: '' })
-          setTimeout(() => setStatus(null), 6000)
-        }, 300)
+    // Smoothly advance bar up to 85% while request is in flight
+    progressTimerRef.current = setInterval(() => {
+      setTransmittingProgress((prev) => (prev < 85 ? prev + 10 : prev))
+    }, 180)
+
+    const controller = new AbortController()
+    abortRef.current = controller
+    const timeoutId = setTimeout(() => controller.abort(), 12000)
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio Inquiry from ${name}`,
+          from_name: 'Nasr Elshamekh Portfolio',
+          name,
+          email,
+          replyto: email,
+          message,
+          botcheck: false,
+        }),
+      })
+
+      const result = await response.json().catch(() => ({}))
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || `Submission failed (HTTP ${response.status})`
+        )
       }
-    }, 120)
+
+      clearInterval(progressTimerRef.current)
+      setTransmittingProgress(100)
+      sound.play('accessGranted')
+      setStatusType('success')
+      setStatus('MESSAGE DELIVERED — THANK YOU')
+      setFormData({ name: '', email: '', message: '' })
+
+      resetTimerRef.current = setTimeout(() => {
+        setStatus(null)
+        setStatusType('idle')
+        setTransmittingProgress(0)
+      }, 6000)
+    } catch (err) {
+      clearInterval(progressTimerRef.current)
+      setStatusType('error')
+      setStatus('DELIVERY FAILED — TRY AGAIN')
+      setErrorDetail(
+        err.name === 'AbortError'
+          ? 'Request timed out. You can retry or reach me directly on WhatsApp or email.'
+          : err.message || 'Unable to reach mail service. Please use WhatsApp or direct email.'
+      )
+    } finally {
+      clearTimeout(timeoutId)
+      setTransmitting(false)
+    }
   }
 
   return (
@@ -170,7 +252,7 @@ export function ContactSection({ onScrollTop }) {
                 }}
               >
                 Direct inquiries are typically answered within 24 hours. Copy my
-                email below or connect via GitHub and LinkedIn.
+                email below or connect via GitHub, LinkedIn, or WhatsApp.
               </p>
 
               {/* One-Click Copy Email Pill */}
@@ -293,25 +375,47 @@ export function ContactSection({ onScrollTop }) {
               </div>
             </div>
 
-            {/* Social Channels */}
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            {/* Social & Direct Channels */}
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <a
                 href="https://github.com/nasrelshamekh"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => sound.play('click')}
+                onMouseEnter={() => sound.play('hover')}
                 className="btn-core-secondary"
-                style={{ flex: 1, justifyContent: 'center' }}
+                style={{ flex: 1, minWidth: '110px', justifyContent: 'center' }}
               >
                 GITHUB ↗
               </a>
               <a
-                href="https://linkedin.com"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => sound.play('click')}
+                onMouseEnter={() => sound.play('hover')}
                 className="btn-core-secondary"
-                style={{ flex: 1, justifyContent: 'center' }}
+                style={{ flex: 1, minWidth: '110px', justifyContent: 'center' }}
               >
                 LINKEDIN ↗
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => sound.play('click')}
+                onMouseEnter={() => sound.play('hover')}
+                className="btn-core-secondary"
+                style={{
+                  flex: 1,
+                  minWidth: '120px',
+                  justifyContent: 'center',
+                  borderColor: 'rgba(16, 185, 129, 0.45)',
+                  color: '#10b981',
+                  backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                }}
+              >
+                WHATSAPP ↗
               </a>
             </div>
           </div>
@@ -350,6 +454,17 @@ export function ContactSection({ onScrollTop }) {
               onSubmit={handleSubmit}
               style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
             >
+              {/* Anti-spam honeypot field (hidden from human users) */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: 'none' }}
+              />
               <div>
                 <label
                   style={{
@@ -496,6 +611,41 @@ export function ContactSection({ onScrollTop }) {
                 </div>
               )}
 
+              {/* Error Feedback Banner with Direct Fallback */}
+              {statusType === 'error' && errorDetail && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: '6px',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    border: '1px solid rgba(239, 68, 68, 0.35)',
+                    fontFamily: 'JetBrains Mono, monospace',
+                    fontSize: '0.7rem',
+                    color: '#fca5a5',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <div>{errorDetail}</div>
+                  <div style={{ marginTop: '6px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#10b981', textDecoration: 'underline' }}
+                    >
+                      Message on WhatsApp ↗
+                    </a>
+                    <a
+                      href="mailto:nasrelshamekh@gmail.com"
+                      style={{ color: '#00f0ff', textDecoration: 'underline' }}
+                    >
+                      Email Directly ↗
+                    </a>
+                  </div>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={transmitting}
@@ -505,12 +655,20 @@ export function ContactSection({ onScrollTop }) {
                   justifyContent: 'center',
                   marginTop: '8px',
                   background:
-                    status && status.includes('DELIVERED')
+                    statusType === 'success'
                       ? '#10b981'
+                      : statusType === 'error'
+                      ? '#ef4444'
                       : 'linear-gradient(135deg, #00f0ff 0%, #3b82f6 100%)',
-                  color: '#040508',
+                  color: statusType === 'error' ? '#ffffff' : '#040508',
                   border: 'none',
-                  boxShadow: '0 8px 20px rgba(0, 240, 255, 0.35)',
+                  boxShadow:
+                    statusType === 'success'
+                      ? '0 8px 20px rgba(16, 185, 129, 0.35)'
+                      : statusType === 'error'
+                      ? '0 8px 20px rgba(239, 68, 68, 0.35)'
+                      : '0 8px 20px rgba(0, 240, 255, 0.35)',
+                  opacity: transmitting ? 0.85 : 1,
                 }}
               >
                 {status || 'SEND MESSAGE ↗'}
