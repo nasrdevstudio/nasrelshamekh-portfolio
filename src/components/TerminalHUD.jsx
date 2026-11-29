@@ -54,7 +54,7 @@ export function TerminalHUD() {
       case 'projects':
         newLogs.push({
           type: 'out',
-          text: 'PRODUCTION SOFTWARE:\n 1. /nexora      - Next.js E-Commerce Engine (sub-180ms)\n 2. /circlehub   - ASP.NET Core 10 + MySQL Community Platform\n 3. /mobile      - React Native + Expo Router Native Client\n 4. /nexify      - Real-Time Kinetic Social Web App\n 5. /earnings    - Sub-Penny Financial Calculation Suite\n 6. /weather     - Worldwide Meteorological API Engine',
+          text: 'COMMERCIAL CLIENT WORK:\n 1. /dr-norhan   - Dr. Norhan Yahia Clinic (Paid Client · Bilingual EN/AR, Cloudflare SSG)\n\nPERSONAL & OPEN-SOURCE BUILDS:\n 2. /nexora      - Next.js E-Commerce Engine (sub-180ms)\n 3. /circlehub   - ASP.NET Core 10 + MySQL Community Platform\n 4. /mobile      - React Native + Expo Router Native Client\n 5. /nexify      - Real-Time Kinetic Social Web App\n 6. /earnings    - Sub-Penny Financial Calculation Suite\n 7. /weather     - Worldwide Meteorological API Engine',
         })
         break
       case 'contact':

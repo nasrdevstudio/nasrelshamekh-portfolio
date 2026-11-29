@@ -12,10 +12,224 @@ import {
   ChevronRight,
   Copy,
   Check,
+  Lock,
 } from 'lucide-react'
 import { sound } from '../utils/soundEngine'
 
 // --- Interactive Mini-Mockups for Each Project Type ---
+
+function ClinicMockup({ accent }) {
+  const [lang, setLang] = useState('en')
+  const [division, setDivision] = useState('non-surgical')
+
+  const isAr = lang === 'ar'
+
+  const copy = {
+    en: {
+      brand: 'DR. NORHAN YAHIA',
+      subtitle: 'Plastic Surgery, Burns & Laser Specialist · Alexandria',
+      philosophy: 'Invisible Aesthetics — The Art of Natural Beauty',
+      divisions: [
+        { id: 'non-surgical', label: 'Non-Surgical' },
+        { id: 'surgical', label: 'Surgical' },
+        { id: 'laser', label: 'Laser & Scars' },
+      ],
+      items: {
+        'non-surgical': [
+          { title: 'Non-Surgical Facelift', meta: 'Liquid Facelift · Tailored Plan' },
+          { title: 'Biostimulators (PLLA & CaHA)', meta: 'Collagen Renewal · Annual Protocol' },
+          { title: 'Botulinum Toxin & Fillers', meta: 'Natural Expression Preservation' },
+        ],
+        surgical: [
+          { title: 'Facial Plastic Surgery', meta: 'Precision Reconstructive Craft' },
+          { title: 'Blepharoplasty', meta: 'Periorbital Rejuvenation' },
+          { title: 'Body Contouring & Post-Burn', meta: 'San Specialist Clinics · Alexandria' },
+        ],
+        laser: [
+          { title: 'Fractional CO2 Laser', meta: 'Resurfacing & Scar Remodeling' },
+          { title: 'Candela GentleMax Pro', meta: 'All Skin Types · 8–10 Sessions' },
+          { title: 'Keloid & Post-Burn Scars', meta: 'Multi-Modal Clinical Revision' },
+        ],
+      },
+      routeLabel: '/treatments',
+      footer: '✓ STATIC SSG: 72 EN/AR Pages • Cloudflare Edge • dir="ltr"',
+    },
+    ar: {
+      brand: 'د. نورهان يحيى',
+      subtitle: 'أخصائي جراحة التجميل والحروق والليزر · الإسكندرية',
+      philosophy: 'التجميل غير المرئي — فن الجمال الطبيعي',
+      divisions: [
+        { id: 'non-surgical', label: 'التجميل غير الجراحي' },
+        { id: 'surgical', label: 'الجراحات التجميلية' },
+        { id: 'laser', label: 'الليزر والندبات' },
+      ],
+      items: {
+        'non-surgical': [
+          { title: 'شد الوجه غير الجراحي', meta: 'خطة علاجية مخصصة لكل حالة' },
+          { title: 'محفزات الكولاجين (PLLA & CaHA)', meta: 'تجديد طبيعي للأنسجة · سنوياً' },
+          { title: 'البوتوكس والفيلر التجميلي', meta: 'توازن دقيق يحافظ على الملامح' },
+        ],
+        surgical: [
+          { title: 'جراحات تجميل الوجه', meta: 'دقة جراحية وترميمية متقدمة' },
+          { title: 'تجميل الجفون', meta: 'إشراقة طبيعية لمحيط العين' },
+          { title: 'تنسيق القوام وإعادة بناء الحروق', meta: 'عيادات سان التخصصية · سان ستيفانو' },
+        ],
+        laser: [
+          { title: 'الفراكشنال ليزر CO2', meta: 'تجديد البشرة وعلاج آثار الندبات' },
+          { title: 'إزالة الشعر بالليزر (Candela)', meta: 'مناسب لجميع أنواع البشرة' },
+          { title: 'علاج الندبات وآثار الحروق', meta: 'بروتوكولات علاجية متكاملة' },
+        ],
+      },
+      routeLabel: '/ar/treatments',
+      footer: '✓ STATIC SSG: 72 EN/AR Pages • Cloudflare Edge • dir="rtl"',
+    },
+  }
+
+  const active = copy[lang]
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {/* Live Bilingual Header & Locale Switcher */}
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        style={{
+          padding: '12px 14px',
+          borderRadius: '8px',
+          background: 'linear-gradient(135deg, #123D36 0%, #0B2823 100%)',
+          border: `1px solid ${accent}55`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '10px',
+        }}
+      >
+        <div>
+          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: accent, letterSpacing: isAr ? '0' : '0.08em' }}>
+            {active.brand}
+          </div>
+          <div style={{ fontSize: '0.64rem', color: '#e2e8f0', marginTop: '2px' }}>
+            {active.subtitle}
+          </div>
+          <div style={{ fontSize: '0.6rem', color: '#cbd5e1', opacity: 0.85, marginTop: '3px', fontStyle: isAr ? 'normal' : 'italic' }}>
+            “{active.philosophy}”
+          </div>
+        </div>
+
+        <button
+          onClick={() => {
+            sound.play('click')
+            setLang((l) => (l === 'en' ? 'ar' : 'en'))
+          }}
+          style={{
+            padding: '5px 10px',
+            borderRadius: '4px',
+            background: `${accent}22`,
+            border: `1px solid ${accent}`,
+            color: accent,
+            fontSize: '0.64rem',
+            fontWeight: 700,
+            cursor: 'pointer',
+          }}
+        >
+          {isAr ? 'SWITCH TO EN (LTR)' : 'التبديل للعربية (RTL)'}
+        </button>
+      </div>
+
+      {/* Clinical Division Filter Tabs */}
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '8px',
+          padding: '8px 10px',
+          background: 'rgba(255, 255, 255, 0.03)',
+          borderRadius: '6px',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+        }}
+      >
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {active.divisions.map((div) => (
+            <button
+              key={div.id}
+              onClick={() => {
+                sound.play('hover')
+                setDivision(div.id)
+              }}
+              style={{
+                fontSize: '0.64rem',
+                padding: '4px 9px',
+                borderRadius: '4px',
+                background: division === div.id ? `${accent}25` : 'transparent',
+                border: division === div.id ? `1px solid ${accent}` : '1px solid transparent',
+                color: division === div.id ? accent : '#94a3b8',
+                fontWeight: 700,
+              }}
+            >
+              {div.label}
+            </button>
+          ))}
+        </div>
+
+        <span style={{ fontSize: '0.6rem', color: '#64748b' }}>
+          ROUTE: {active.routeLabel}
+        </span>
+      </div>
+
+      {/* Procedure Cards */}
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+          gap: '10px',
+        }}
+      >
+        {active.items[division].map((proc) => (
+          <div
+            key={proc.title}
+            style={{
+              padding: '12px',
+              borderRadius: '6px',
+              background: 'rgba(18, 61, 54, 0.22)',
+              border: `1px solid ${accent}30`,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '5px',
+            }}
+          >
+            <span style={{ fontSize: '0.56rem', color: accent, fontWeight: 700 }}>
+              {isAr ? 'بروتوكول طبي مخصص' : 'CLINICAL PAGE // SSG'}
+            </span>
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>
+              {proc.title}
+            </div>
+            <div style={{ fontSize: '0.64rem', color: '#94a3b8', lineHeight: 1.4 }}>
+              {proc.meta}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div
+        style={{
+          fontSize: '0.64rem',
+          color: '#10b981',
+          padding: '6px 10px',
+          borderRadius: '4px',
+          background: 'rgba(16, 185, 129, 0.1)',
+          border: '1px solid rgba(16, 185, 129, 0.3)',
+          textAlign: 'center',
+        }}
+      >
+        {active.footer}
+      </div>
+    </div>
+  )
+}
 
 function StoreMockup({ accent }) {
   const [cart, setCart] = useState([])
@@ -790,9 +1004,9 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
         zIndex: 9999,
         display: 'flex',
         justifyContent: 'flex-end',
-        backgroundColor: 'rgba(2, 4, 8, 0.88)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
+        backgroundColor: 'rgba(2, 4, 8, 0.9)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         animation: 'fadeInHUD 0.25s ease-out',
         overscrollBehavior: 'none',
         WebkitOverscrollBehavior: 'none',
@@ -920,7 +1134,7 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
               {project.category}
             </span>
             <span style={{ fontSize: '0.68rem', color: '#64748b' }}>
-              SYSTEM_ID: {project.id} // PRODUCTION
+              SYSTEM_ID: {project.id} // {project.statusLabel || 'PRODUCTION'}
             </span>
           </div>
 
@@ -1377,7 +1591,7 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
                     border: '1px solid rgba(255, 255, 255, 0.06)',
                   }}
                 >
-                  🔒 https://nasrelshamekh.io/{project.id}
+                  🔒 {project.displayDomain || `https://nasrelshamekh.io/${project.id}`}
                 </div>
 
                 <span style={{ fontSize: '0.62rem', color: project.accent }}>
@@ -1388,6 +1602,7 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
               {/* View Sub-Tab 1: Interactive Mini Mockup */}
               {previewSubTab === 'mockup' && (
                 <div style={{ padding: '20px' }}>
+                  {project.mockupType === 'clinic' && <ClinicMockup accent={project.accent} />}
                   {project.mockupType === 'store' && <StoreMockup accent={project.accent} />}
                   {project.mockupType === 'community' && <CommunityMockup accent={project.accent} />}
                   {project.mockupType === 'mobile' && <MobileMockup accent={project.accent} />}
@@ -1491,7 +1706,9 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
                 style={{
                   flex: 1,
                   justifyContent: 'center',
-                  background: `linear-gradient(135deg, ${project.accent} 0%, #3b82f6 100%)`,
+                  background: project.featured
+                    ? `linear-gradient(135deg, ${project.accent} 0%, #b99a63 100%)`
+                    : `linear-gradient(135deg, ${project.accent} 0%, #3b82f6 100%)`,
                   color: '#05070c',
                   fontSize: '0.78rem',
                   border: 'none',
@@ -1503,7 +1720,7 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
               </a>
             )}
 
-            {project.githubUrl && (
+            {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -1521,6 +1738,28 @@ function BlueprintDrawerModal({ project, onClose, onNavigateProject, allProjects
                 <Code2 size={14} />
                 <span>SOURCE REPO</span>
               </a>
+            ) : (
+              <div
+                style={{
+                  flex: 1,
+                  minWidth: '180px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '12px 18px',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px solid var(--color-border-subtle)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                  color: 'var(--color-text-muted)',
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.08em',
+                }}
+              >
+                <Lock size={13} />
+                <span>PRIVATE CLIENT REPO</span>
+              </div>
             )}
           </div>
         </div>

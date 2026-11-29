@@ -2,12 +2,8 @@ import React, { useState, useEffect, useRef } from 'react'
 import { Volume2, VolumeX, Menu, X } from 'lucide-react'
 import { sound } from '../utils/soundEngine'
 
-export function Navbar({ onNavigate }) {
+function AlexandriaClock() {
   const [alexandriaTime, setAlexandriaTime] = useState('')
-  const [activeTab, setActiveTab] = useState('hero')
-  const [audioEnabled, setAudioEnabled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const navRef = useRef(null)
 
   useEffect(() => {
     const update = () => {
@@ -25,6 +21,15 @@ export function Navbar({ onNavigate }) {
     const int = setInterval(update, 1000)
     return () => clearInterval(int)
   }, [])
+
+  return <>{alexandriaTime || 'ALX (UTC+3)'}</>
+}
+
+export function Navbar({ onNavigate }) {
+  const [activeTab, setActiveTab] = useState('hero')
+  const [audioEnabled, setAudioEnabled] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const navRef = useRef(null)
 
   // Close mobile navigation drawer when clicking outside or pressing Escape
   useEffect(() => {
@@ -86,10 +91,8 @@ export function Navbar({ onNavigate }) {
         padding: '0 clamp(12px, 2.5vw, 24px)',
         zIndex: 100,
         fontFamily: 'var(--font-mono)',
-        background: 'rgba(5, 7, 12, 0.88)',
+        background: 'rgba(5, 7, 12, 0.94)',
         borderBottom: '1px solid var(--color-border-subtle)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
         pointerEvents: 'all',
       }}
     >
@@ -161,7 +164,7 @@ export function Navbar({ onNavigate }) {
                 whiteSpace: 'nowrap',
               }}
             >
-              {alexandriaTime || 'ALX (UTC+3)'}
+              <AlexandriaClock />
             </span>
           </div>
         </div>
@@ -299,8 +302,6 @@ export function Navbar({ onNavigate }) {
             margin: '0 auto',
             borderRadius: 'var(--radius-lg)',
             background: 'rgba(5, 8, 14, 0.96)',
-            backdropFilter: 'blur(30px)',
-            WebkitBackdropFilter: 'blur(30px)',
             border: '1px solid var(--color-border-accent)',
             boxShadow: '0 25px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(0, 240, 255, 0.15)',
             padding: '20px',
@@ -329,7 +330,7 @@ export function Navbar({ onNavigate }) {
               </span>
             </div>
             <span style={{ fontSize: 'var(--text-mono-micro)', color: 'var(--color-text-muted)' }}>
-              {alexandriaTime}
+              <AlexandriaClock />
             </span>
           </div>
 

@@ -123,7 +123,8 @@ export default function App() {
       {/* 1. Velocity Responsive Spring Cursor */}
       <Cursor />
 
-      {/* 2. Interactive Code Stream Ambient Canvas */}
+      {/* 2. Static GPU Ambient Background + Lightweight Interactive Canvas */}
+      <div className="ambient-bg-layer" aria-hidden="true" />
       <AmbientCanvas />
 
       {/* 3. Edge Blur Overlays & Architectural Viewport Frame */}
@@ -167,9 +168,9 @@ export default function App() {
           actLabel="03 // PRODUCTION WORK"
           lead="THEORY IS VALIDATED BY PRODUCTION"
           punchline="ENGINEERED PRODUCTS BUILT TO SCALE"
-          subtext="Six production applications spanning modern e-commerce architectures, community platforms, and cross-platform native clients."
+          subtext="Commercial client deliveries alongside self-initiated full-stack platforms, e-commerce architectures, and cross-platform native clients."
           accent="#3b82f6"
-          telemetry="06 FEATURED PROJECTS // REACT 19 + .NET 10"
+          telemetry="01 CLIENT DELIVERY // 06 PERSONAL BUILDS"
         />
 
         {/* ============================================================== */}

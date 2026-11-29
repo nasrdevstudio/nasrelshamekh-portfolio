@@ -13,6 +13,10 @@
 
 ## 🌐 Live Deployments & Ecosystem
 
+### Commercial Client Work
+- **Dr. Norhan Yahia Clinic**: [drnorhanyahia.com](https://drnorhanyahia.com) — *Paid Client Delivery · Bilingual (EN/AR) Statically Prerendered React 19 + TypeScript + Cloudflare Workers Static Assets*
+
+### Personal & Open-Source Builds
 - **Portfolio**: [nasrelshamekh.vercel.app](https://github.com/nasrelshamekh/Portfolio)
 - **CircleHub**: [circle-hub-nu.vercel.app](https://circle-hub-nu.vercel.app) — *React + ASP.NET Core (.NET 10) + MySQL*
 - **Nexora Store**: [nexora-app-seven.vercel.app](https://nexora-app-seven.vercel.app/) — *TypeScript + React E-Commerce Engine*

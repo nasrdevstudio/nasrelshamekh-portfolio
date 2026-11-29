@@ -1,12 +1,121 @@
-import React, { useRef, useState } from 'react'
-import { ExternalLink, Code2, Layers, Cpu } from 'lucide-react'
+import React, { useRef, useState, useEffect } from 'react'
+import { ExternalLink, Code2, Layers, Lock, Briefcase } from 'lucide-react'
 import { sound } from '../utils/soundEngine'
 import { BlueprintDrawer } from './BlueprintDrawer'
 
 export const PROJECTS = [
   {
-    id: 'nexora',
+    id: 'dr-norhan-clinic',
     index: '01',
+    kind: 'client',
+    featured: true,
+    visibilityLabel: 'CLIENT_DEPLOY',
+    statusLabel: 'COMMERCIAL CLIENT',
+    title: 'Dr. Norhan Yahia Clinic',
+    tagline: 'Bilingual Clinical Platform (EN / AR RTL) — Commercial Client Delivery',
+    category: 'CLIENT // CLOUDFLARE SSG',
+    accent: '#d4b475',
+    description:
+      'Commercial bilingual (English LTR / Arabic RTL) clinic website designed, engineered, and delivered for Dr. Norhan Yahia — Plastic Surgery, Burns & Laser Specialist in Alexandria. Built with React 19, strict TypeScript, and a custom Vite 7 SSR prerendering pipeline generating 72 SEO-indexed pages deployed on Cloudflare Workers Static Assets with zero external font waterfalls and CLS = 0.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite 7 SSG',
+      'Cloudflare Workers',
+      'Tailwind RTL',
+      'Framer Motion',
+      'Sharp AVIF',
+    ],
+    metrics: [
+      { label: 'PRERENDERED SSG', val: '72 EN/AR Pages', fill: 20 },
+      { label: 'LAYOUT STABILITY', val: 'CLS 0.00 / AVIF', fill: 20 },
+      { label: 'EDGE RUNTIME', val: 'Cloudflare CDN', fill: 19 },
+    ],
+    architectureTopology: [
+      {
+        tier: 'BUILD-TIME SSG',
+        title: 'Vite 7 SSR Prerenderer',
+        tech: 'React 19 renderToString + StaticRouter',
+        protocol: 'Build-Time HTML + Sitemap',
+        latency: '0ms (Pre-Built)',
+        role: 'Compiles 72 indexable bilingual pages (36 EN + 36 AR), 2 localized HTTP 404 pages, and a reciprocal hreflang sitemap.xml at build time.',
+        resilience: 'Async treatment chunk preloading ensures deterministic SSR output with zero client hydration mismatch.',
+      },
+      {
+        tier: 'EDGE DELIVERY',
+        title: 'Cloudflare Static Assets',
+        tech: 'Cloudflare Workers Edge + _headers',
+        protocol: 'HTTP/3 / HSTS Preload',
+        latency: '< 20ms Global',
+        role: 'Serves prerendered bilingual HTML and immutable hashed /assets/* bundles directly from edge PoPs on a dedicated custom domain.',
+        resilience: 'Strict CSP, X-Frame-Options: DENY, drop-trailing-slash URL normalization, and genuine localized 404 status pages.',
+      },
+      {
+        tier: 'BILINGUAL CORE',
+        title: 'URL-Authoritative EN / AR',
+        tech: 'React Router v7 + Tailwind RTL',
+        protocol: 'LTR / RTL Logical CSS',
+        latency: '< 5ms Switch',
+        role: 'Drives bidirectional English (/) and Arabic (/ar) routing with logical spacing tokens, unified Schema.org @graph JSON-LD, and 29 code-split treatment pages.',
+        resilience: '13 self-hosted @fontsource WOFF2 subsets eliminate third-party font waterfalls and Arabic glyph flash.',
+      },
+      {
+        tier: 'MEDIA PIPELINE',
+        title: 'Responsive AVIF / WebP',
+        tech: 'Sharp Build Pipeline + <picture>',
+        protocol: 'AVIF / WebP Srcset',
+        latency: 'CLS = 0.00',
+        role: 'Generates multi-width AVIF and WebP image variants with explicit intrinsic dimensions mapped through a typed media manifest.',
+        resilience: 'Eliminates layout shifts across viewports with graceful WebP fallbacks and strict lazy-loading budgets.',
+      },
+    ],
+    technicalDecisions: [
+      {
+        title: 'Zero-Backend 72-Page Bilingual Static Prerendering',
+        challenge: 'Client-side React SPAs struggle with bilingual medical SEO indexing, Arabic Open Graph previews, and initial crawlability across dozens of clinical procedure pages.',
+        cause: 'Empty root HTML shells defer metadata, Schema.org structured data, and Arabic RTL directionality until client JavaScript executes.',
+        solution: 'Engineered a custom Vite 7 SSR prerender pipeline using React 19 renderToString, route-level chunk preloading, and an SSR HeadCollector to emit 72 static EN/AR HTML pages, 2 localized 404s, and a reciprocal hreflang sitemap.',
+        impact: '72 Indexable EN/AR Pages // Unified Schema.org @graph',
+      },
+      {
+        title: 'True Bidirectional English LTR & Arabic RTL Parity',
+        challenge: 'Maintaining editorial polish and layout symmetry across both English (LTR) and Arabic (RTL) without duplicating components or leaking directional margins.',
+        cause: 'Hardcoded left/right utilities and external webfont requests cause directional regressions and visible font-swap reflow on Arabic routes.',
+        solution: 'Implemented URL-authoritative locale routing (/ and /ar), Tailwind CSS logical properties (ps/pe, ms/me, start/end), and 13 self-hosted @fontsource WOFF2 subsets (Cormorant Garamond, Plus Jakarta Sans, IBM Plex Sans Arabic).',
+        impact: 'Zero External Font Waterfalls // Native RTL Parity',
+      },
+      {
+        title: 'Hardened Edge Security & Zero-CLS Media Pipeline',
+        challenge: 'High-resolution editorial clinic photography risked slow mobile LCP and layout jumps, while healthcare credibility demanded strict transport and content security.',
+        cause: 'Unoptimized single-format images inflate mobile transfer weight, and default static hosts omit strict CSP and HSTS hardening.',
+        solution: 'Built an automated Sharp image pipeline emitting multi-width AVIF/WebP <picture> sets with intrinsic dimensions, deployed on Cloudflare Workers Static Assets with strict CSP, HSTS preload, and immutable asset caching.',
+        impact: 'CLS = 0.00 // Hardened CSP & HSTS Preload',
+      },
+    ],
+    codeFilename: 'PrerenderEntry.tsx',
+    codeSnippet: `// Bilingual SSG Prerender Pipeline (React 19 + React Router v7)
+export async function renderRoute(url: string) {
+  await preloadTreatmentChunk(url);
+  const collector: HeadCollector = { current: null };
+
+  const html = renderToString(
+    <HeadProvider collector={collector}>
+      <StaticRouter location={url}>
+        <AppRoutes />
+      </StaticRouter>
+    </HeadProvider>
+  );
+
+  return { html, head: collector.current };
+}`,
+    mockupType: 'clinic',
+    displayDomain: 'https://drnorhanyahia.com',
+    liveUrl: 'https://drnorhanyahia.com',
+  },
+  {
+    id: 'nexora',
+    index: '02',
+    kind: 'personal',
     title: 'Nexora Store',
     tagline: 'Full-Stack E-Commerce Platform',
     category: 'NEXT.JS & REACT 19',
@@ -98,7 +207,8 @@ export default async function CatalogPage({ searchParams }: PageProps) {
   },
   {
     id: 'circlehub',
-    index: '02',
+    index: '03',
+    kind: 'personal',
     title: 'CircleHub Platform',
     tagline: 'High-Concurrency Community Platform',
     category: 'ASP.NET CORE & REACT',
@@ -192,7 +302,8 @@ public class HubController(IHubService hubService) : ControllerBase
   },
   {
     id: 'circlehub-mobile',
-    index: '03',
+    index: '04',
+    kind: 'personal',
     title: 'CircleHub Mobile',
     tagline: 'Cross-Platform Native Client',
     category: 'REACT NATIVE & EXPO',
@@ -285,7 +396,8 @@ const mutation = useMutation({
   },
   {
     id: 'nexify',
-    index: '04',
+    index: '05',
+    kind: 'personal',
     title: 'Nexify',
     tagline: 'Interactive Feed & Motion Surface',
     category: 'CLIENT ARCHITECTURE',
@@ -373,7 +485,8 @@ useGSAP(() => {
   },
   {
     id: 'earnings',
-    index: '05',
+    index: '06',
+    kind: 'personal',
     title: 'Earnings & Expense Calculator',
     tagline: 'Contractor Financial Utility',
     category: 'FINTECH UTILITIES',
@@ -461,7 +574,8 @@ export function calculateRemuneration(hours: number, rateCents: number, taxRate:
   },
   {
     id: 'weather',
-    index: '06',
+    index: '07',
+    kind: 'personal',
     title: 'Global Weather Dashboard',
     tagline: 'Real-Time Atmospheric Forecasts',
     category: 'ASYNC API ARCHITECTURE',
@@ -548,36 +662,140 @@ export async function fetchCityTelemetry(query: string, signal: AbortSignal) {
   },
 ]
 
-function ProjectCard({ project, onInspect }) {
+function ProjectCard({ project, onInspect, isFullSpan = false }) {
   const cardRef = useRef(null)
-  const [transform, setTransform] = useState(
-    'perspective(1000px) rotateX(0deg) rotateY(0deg)'
-  )
+  const rafRef = useRef(null)
+  const isClient = project.kind === 'client'
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
 
   const onMouseMove = (e) => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    const rotX = (y / (rect.height / 2)) * -4
-    const rotY = (x / (rect.width / 2)) * 4
-    setTransform(
-      `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(
-        2
-      )}deg) scale3d(1.012, 1.012, 1.012)`
-    )
+    const el = cardRef.current
+    if (!el) return
+    const clientX = e.clientX
+    const clientY = e.clientY
+
+    if (rafRef.current !== null) return
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null
+      if (!cardRef.current) return
+      const rect = cardRef.current.getBoundingClientRect()
+      const x = clientX - rect.left - rect.width / 2
+      const y = clientY - rect.top - rect.height / 2
+      const maxTilt = isFullSpan ? 1.8 : 4
+      const scale = isFullSpan ? 1.005 : 1.012
+      const rotX = (y / (rect.height / 2)) * -maxTilt
+      const rotY = (x / (rect.width / 2)) * maxTilt
+      cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`
+    })
   }
 
   const onMouseLeave = () => {
-    setTransform(
-      'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
-    )
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transform =
+        'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
+    }
   }
+
+  const metricsBlock = (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        gap: '8px',
+        padding: '8px 10px',
+        borderRadius: 'var(--radius-md)',
+        background: 'rgba(0, 0, 0, 0.45)',
+        border: '1px solid var(--color-border-subtle)',
+        marginBottom: '12px',
+      }}
+    >
+      {project.metrics.map((m) => (
+        <div key={m.label} style={{ textAlign: 'center' }}>
+          <div
+            className="text-mono-micro"
+            style={{
+              marginBottom: '2px',
+            }}
+          >
+            {m.label}
+          </div>
+          <div
+            className="text-mono-label"
+            style={{
+              color: 'var(--color-text-high)',
+              marginBottom: '4px',
+            }}
+          >
+            {m.val}
+          </div>
+
+          {/* Mini Segmented Bar */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(10, 1fr)',
+              gap: '1px',
+              height: '3px',
+            }}
+          >
+            {Array.from({ length: 10 }).map((_, i) => (
+              <div
+                key={i}
+                style={{
+                  backgroundColor:
+                    i < Math.round(m.fill / 2)
+                      ? project.accent
+                      : 'rgba(255, 255, 255, 0.05)',
+                  borderRadius: '1px',
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+
+  const stackChips = (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: '6px',
+        marginBottom: isFullSpan ? '0px' : '16px',
+      }}
+    >
+      {project.stack.map((s) => (
+        <span
+          key={s}
+          className="text-mono-micro"
+          style={{
+            color: '#cbd5e1',
+            background: 'rgba(255, 255, 255, 0.04)',
+            padding: '3px 8px',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--color-border-subtle)',
+          }}
+        >
+          {s}
+        </span>
+      ))}
+    </div>
+  )
 
   return (
     <div
       ref={cardRef}
-      className="project-card hud-card"
+      className={`project-card hud-card${isFullSpan ? ' project-card-featured' : ''}`}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={{
@@ -585,13 +803,18 @@ function ProjectCard({ project, onInspect }) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        transform,
+        transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg)',
         transition: 'transform 0.18s ease-out, border-color 0.25s ease',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
-        background: 'rgba(6, 9, 15, 0.88)',
+        border: isClient
+          ? `1px solid ${project.accent}40`
+          : '1px solid rgba(255, 255, 255, 0.08)',
+        background: isClient
+          ? `linear-gradient(135deg, ${project.accent}0b 0%, rgba(6, 9, 15, 0.92) 55%)`
+          : 'rgba(6, 9, 15, 0.88)',
         position: 'relative',
-        boxShadow:
-          '0 20px 45px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.08)',
+        boxShadow: isClient
+          ? `0 20px 50px rgba(0, 0, 0, 0.8), 0 0 28px ${project.accent}14, inset 0 1px 1px rgba(255, 255, 255, 0.1)`
+          : '0 20px 45px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.08)',
       }}
     >
       <div>
@@ -607,6 +830,8 @@ function ProjectCard({ project, onInspect }) {
             paddingBottom: '8px',
             borderBottom: '1px solid var(--color-border-subtle)',
             cursor: 'pointer',
+            flexWrap: 'wrap',
+            gap: '8px',
           }}
           title="Click to open Architectural Blueprint"
         >
@@ -620,7 +845,7 @@ function ProjectCard({ project, onInspect }) {
               [NODE_{project.index}]
             </span>
             <span className="text-mono-micro">
-              // SEC_PUBLIC
+              // {project.visibilityLabel || 'SEC_PUBLIC'}
             </span>
           </div>
 
@@ -639,118 +864,84 @@ function ProjectCard({ project, onInspect }) {
           </span>
         </div>
 
-        <h3
-          className="text-h2"
-          style={{
-            marginBottom: '4px',
-          }}
-        >
-          {project.title}
-        </h3>
-
-        <div
-          className="text-mono-label"
-          style={{
-            color: project.accent,
-            marginBottom: '8px',
-          }}
-        >
-          // {project.tagline}
-        </div>
-
-        <p
-          className="text-body"
-          style={{
-            marginBottom: '12px',
-          }}
-        >
-          {project.description}
-        </p>
-
-        {/* Live Metrics Grid with Segmented Cyber Micro-Bars */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '8px',
-            padding: '8px 10px',
-            borderRadius: 'var(--radius-md)',
-            background: 'rgba(0, 0, 0, 0.45)',
-            border: '1px solid var(--color-border-subtle)',
-            marginBottom: '12px',
-          }}
-        >
-          {project.metrics.map((m) => (
-            <div key={m.label} style={{ textAlign: 'center' }}>
-              <div
-                className="text-mono-micro"
+        {isFullSpan ? (
+          <div
+            className="project-card-featured-grid"
+            style={{ marginBottom: '18px' }}
+          >
+            <div>
+              <h3
+                className="text-h2"
                 style={{
-                  marginBottom: '2px',
-                }}
-              >
-                {m.label}
-              </div>
-              <div
-                className="text-mono-label"
-                style={{
-                  color: 'var(--color-text-high)',
                   marginBottom: '4px',
                 }}
               >
-                {m.val}
-              </div>
+                {project.title}
+              </h3>
 
-              {/* Mini Segmented Bar */}
               <div
+                className="text-mono-label"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(10, 1fr)',
-                  gap: '1px',
-                  height: '3px',
+                  color: project.accent,
+                  marginBottom: '8px',
                 }}
               >
-                {Array.from({ length: 10 }).map((_, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      backgroundColor:
-                        i < Math.round(m.fill / 2)
-                          ? project.accent
-                          : 'rgba(255, 255, 255, 0.05)',
-                      borderRadius: '1px',
-                    }}
-                  />
-                ))}
+                // {project.tagline}
               </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Tech Stack Chips */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '6px',
-            marginBottom: '16px',
-          }}
-        >
-          {project.stack.map((s) => (
-            <span
-              key={s}
-              className="text-mono-micro"
+              <p
+                className="text-body"
+                style={{
+                  margin: 0,
+                  maxWidth: '68ch',
+                }}
+              >
+                {project.description}
+              </p>
+            </div>
+
+            <div>
+              {metricsBlock}
+              {stackChips}
+            </div>
+          </div>
+        ) : (
+          <>
+            <h3
+              className="text-h2"
               style={{
-                color: '#cbd5e1',
-                background: 'rgba(255, 255, 255, 0.04)',
-                padding: '3px 8px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--color-border-subtle)',
+                marginBottom: '4px',
               }}
             >
-              {s}
-            </span>
-          ))}
-        </div>
+              {project.title}
+            </h3>
+
+            <div
+              className="text-mono-label"
+              style={{
+                color: project.accent,
+                marginBottom: '8px',
+              }}
+            >
+              // {project.tagline}
+            </div>
+
+            <p
+              className="text-body"
+              style={{
+                marginBottom: '12px',
+              }}
+            >
+              {project.description}
+            </p>
+
+            {/* Live Metrics Grid with Segmented Cyber Micro-Bars */}
+            {metricsBlock}
+
+            {/* Tech Stack Chips */}
+            {stackChips}
+          </>
+        )}
       </div>
 
       {/* Action Row */}
@@ -795,7 +986,7 @@ function ProjectCard({ project, onInspect }) {
           </a>
         )}
 
-        {project.githubUrl && (
+        {project.githubUrl ? (
           <a
             href={project.githubUrl}
             target="_blank"
@@ -811,14 +1002,105 @@ function ProjectCard({ project, onInspect }) {
             <Code2 size={13} />
             <span>CODE</span>
           </a>
+        ) : (
+          <span
+            className="text-mono-micro"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '10px 14px',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--color-border-subtle)',
+              backgroundColor: 'rgba(255, 255, 255, 0.02)',
+              color: 'var(--color-text-muted)',
+              letterSpacing: '0.08em',
+            }}
+          >
+            <Lock size={12} />
+            <span>PRIVATE CLIENT CODE</span>
+          </span>
         )}
       </div>
     </div>
   )
 }
 
+function SubsectionHeader({ code, title, subtitle, countLabel, accent, icon: Icon }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'flex-end',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '14px',
+        paddingBottom: '16px',
+        marginBottom: '24px',
+        borderBottom: `1px solid ${accent}30`,
+      }}
+    >
+      <div>
+        <div
+          className="text-mono-micro"
+          style={{
+            color: accent,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            marginBottom: '8px',
+            fontWeight: 700,
+            letterSpacing: '0.14em',
+          }}
+        >
+          <Icon size={13} color={accent} />
+          <span>{code}</span>
+        </div>
+
+        <h3
+          className="text-h2"
+          style={{
+            textTransform: 'uppercase',
+            marginBottom: '6px',
+          }}
+        >
+          {title}
+        </h3>
+
+        <p
+          className="text-body-sm"
+          style={{
+            margin: 0,
+            maxWidth: '640px',
+            color: 'var(--color-text-muted)',
+          }}
+        >
+          {subtitle}
+        </p>
+      </div>
+
+      <span
+        className="text-mono-micro"
+        style={{
+          color: accent,
+          backgroundColor: `${accent}14`,
+          padding: '4px 12px',
+          borderRadius: 'var(--radius-sm)',
+          border: `1px solid ${accent}40`,
+          fontWeight: 700,
+        }}
+      >
+        {countLabel}
+      </span>
+    </div>
+  )
+}
+
 export function ProjectShowcase() {
   const [selectedBlueprint, setSelectedBlueprint] = useState(null)
+
+  const clientProjects = PROJECTS.filter((p) => p.kind === 'client')
+  const personalProjects = PROJECTS.filter((p) => p.kind !== 'client')
 
   const handleOpenBlueprint = (project) => {
     sound.play('warp')
@@ -832,6 +1114,9 @@ export function ProjectShowcase() {
   const handleNavigateProject = (nextProject) => {
     setSelectedBlueprint(nextProject)
   }
+
+  const clientCountStr = String(clientProjects.length).padStart(2, '0')
+  const personalCountStr = String(personalProjects.length).padStart(2, '0')
 
   return (
     <section
@@ -849,7 +1134,7 @@ export function ProjectShowcase() {
             display: 'flex',
             alignItems: 'baseline',
             justifyContent: 'space-between',
-            marginBottom: '36px',
+            marginBottom: '44px',
             flexWrap: 'wrap',
             gap: '16px',
           }}
@@ -896,26 +1181,53 @@ export function ProjectShowcase() {
               border: '1px solid var(--color-border-accent)',
             }}
           >
-            [06 PRODUCTION PROJECTS]
+            [{clientCountStr} CLIENT {clientProjects.length === 1 ? 'DELIVERY' : 'DELIVERIES'} // {personalCountStr} PERSONAL BUILDS]
           </span>
         </div>
 
-        {/* 2-Column Responsive Card Grid */}
-        <div
-          className="projects-responsive-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
-            gap: '24px',
-          }}
-        >
-          {PROJECTS.map((proj) => (
-            <ProjectCard
-              key={proj.id}
-              project={proj}
-              onInspect={handleOpenBlueprint}
-            />
-          ))}
+        {/* Subsection 03.A: Commercial Client Work */}
+        <div style={{ marginBottom: '64px' }}>
+          <SubsectionHeader
+            code="03.A // COMMERCIAL CLIENT WORK"
+            title="CLIENT DELIVERIES"
+            subtitle="Commissioned production websites designed, engineered, and shipped live for paying clients."
+            countLabel={`[${clientCountStr} LIVE CLIENT ${clientProjects.length === 1 ? 'PROJECT' : 'PROJECTS'}]`}
+            accent="#d4b475"
+            icon={Briefcase}
+          />
+
+          <div className="projects-responsive-grid">
+            {clientProjects.map((proj) => (
+              <ProjectCard
+                key={proj.id}
+                project={proj}
+                isFullSpan={clientProjects.length === 1}
+                onInspect={handleOpenBlueprint}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Subsection 03.B: Personal & Open-Source Builds */}
+        <div>
+          <SubsectionHeader
+            code="03.B // SELF-INITIATED ENGINEERING"
+            title="PERSONAL & OPEN-SOURCE BUILDS"
+            subtitle="Independent full-stack platforms, cross-platform apps, and architecture explorations with public source code."
+            countLabel={`[${personalCountStr} OPEN-SOURCE BUILDS]`}
+            accent="#00f0ff"
+            icon={Code2}
+          />
+
+          <div className="projects-responsive-grid">
+            {personalProjects.map((proj) => (
+              <ProjectCard
+                key={proj.id}
+                project={proj}
+                onInspect={handleOpenBlueprint}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

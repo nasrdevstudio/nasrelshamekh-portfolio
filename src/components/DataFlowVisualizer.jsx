@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { sound } from '../utils/soundEngine'
 
 const PIPELINE_STEPS = [
@@ -88,22 +88,61 @@ await tx.CommitAsync();`,
 export function DataFlowVisualizer() {
   const [activeStepIndex, setActiveStepIndex] = useState(2)
   const [packetPos, setPacketPos] = useState(0)
+  const containerRef = useRef(null)
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setPacketPos((prev) => {
-        const next = (prev + 1) % PIPELINE_STEPS.length
-        sound.play('packet')
-        return next
-      })
-    }, 1800)
-    return () => clearInterval(timer)
+    const el = containerRef.current
+    let isVisible = true
+    let timer = null
+
+    const start = () => {
+      if (timer) return
+      timer = setInterval(() => {
+        if (!isVisible || document.hidden) return
+        setPacketPos((prev) => {
+          const next = (prev + 1) % PIPELINE_STEPS.length
+          sound.play('packet')
+          return next
+        })
+      }, 1800)
+    }
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer)
+        timer = null
+      }
+    }
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && el
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting
+              if (isVisible) start()
+              else stop()
+            },
+            { threshold: 0.05 }
+          )
+        : null
+
+    if (observer && el) {
+      observer.observe(el)
+    } else {
+      start()
+    }
+
+    return () => {
+      observer?.disconnect()
+      stop()
+    }
   }, [])
 
   const activeStep = PIPELINE_STEPS[activeStepIndex]
 
   return (
     <div
+      ref={containerRef}
       className="hud-card"
       style={{
         padding: 'clamp(24px, 4vw, 36px)',

@@ -10,36 +10,131 @@ const SCENES = [
   { id: 'contact', num: '05', label: 'CONTACT', icon: Mail },
 ]
 
+const TOTAL_TICKS = 32
+const CIRCUMFERENCE = 2 * Math.PI * 26
+
 export function ScrollHUD({ onNavigate }) {
-  const [scrollProgress, setScrollProgress] = useState(0)
   const [activeScene, setActiveScene] = useState(0)
+  const [isNearBottom, setIsNearBottom] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
+
   const containerRef = useRef(null)
+  const progressCircleRef = useRef(null)
+  const percentTextRef = useRef(null)
+  const tickRefs = useRef([])
+  const activeSceneRef = useRef(0)
+  const nearBottomRef = useRef(false)
+  const lastActiveTicksRef = useRef(-1)
+  const lastPercentRef = useRef(0)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (totalHeight <= 0) return
+    let totalHeight = 1
+    let sectionTops = SCENES.map(() => 0)
+    let rafId = null
+
+    const measureLayout = () => {
+      totalHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      )
+      sectionTops = SCENES.map((s) => {
+        const el = document.getElementById(s.id)
+        return el ? el.offsetTop : Infinity
+      })
+    }
+
+    const updateHUD = () => {
+      rafId = null
       const current = window.scrollY
       const progress = Math.min(Math.max(current / totalHeight, 0), 1)
-      setScrollProgress(progress)
+      const percentInt = Math.round(progress * 100)
+      lastPercentRef.current = percentInt
 
-      // Determine active scene based on section element positions
-      const sectionElements = SCENES.map((s) => document.getElementById(s.id))
+      // Update SVG progress ring & text directly on DOM (zero React re-render)
+      if (progressCircleRef.current) {
+        progressCircleRef.current.style.strokeDashoffset = String(
+          CIRCUMFERENCE * (1 - progress)
+        )
+      }
+      if (percentTextRef.current) {
+        percentTextRef.current.textContent = `${percentInt}%`
+      }
+
+      const activeTicks = Math.round(progress * TOTAL_TICKS)
+      if (activeTicks !== lastActiveTicksRef.current) {
+        lastActiveTicksRef.current = activeTicks
+        for (let i = 0; i < TOTAL_TICKS; i++) {
+          const line = tickRefs.current[i]
+          if (line) {
+            line.setAttribute(
+              'stroke',
+              i < activeTicks ? '#00f0ff' : 'rgba(255, 255, 255, 0.1)'
+            )
+          }
+        }
+      }
+
+      const nextNearBottom = percentInt > 94
+      if (nextNearBottom !== nearBottomRef.current) {
+        nearBottomRef.current = nextNearBottom
+        setIsNearBottom(nextNearBottom)
+      }
+
       const scrollMiddle = current + window.innerHeight * 0.35
-
-      for (let i = sectionElements.length - 1; i >= 0; i--) {
-        const el = sectionElements[i]
-        if (el && el.offsetTop <= scrollMiddle) {
-          setActiveScene(i)
+      let nextScene = 0
+      for (let i = sectionTops.length - 1; i >= 0; i--) {
+        if (sectionTops[i] <= scrollMiddle) {
+          nextScene = i
           break
         }
       }
+      if (nextScene !== activeSceneRef.current) {
+        activeSceneRef.current = nextScene
+        setActiveScene(nextScene)
+      }
     }
 
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateHUD)
+      }
+    }
+
+    let resizeTimer = null
+    const handleResize = () => {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        measureLayout()
+        updateHUD()
+      }, 120)
+    }
+
+    measureLayout()
+    updateHUD()
+
+    // Re-measure once fonts/layout settle after boot
+    const settleTimer = setTimeout(() => {
+      measureLayout()
+      updateHUD()
+    }, 1000)
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => handleResize())
+        : null
+    resizeObserver?.observe(document.body)
+
     window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleResize, { passive: true })
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId)
+      clearTimeout(resizeTimer)
+      clearTimeout(settleTimer)
+      resizeObserver?.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
 
   // Close warp navigator when clicking anywhere outside or pressing Escape
@@ -67,10 +162,6 @@ export function ScrollHUD({ onNavigate }) {
     }
   }, [isExpanded])
 
-  const percentInt = Math.round(scrollProgress * 100)
-  const TOTAL_TICKS = 32
-  const activeTicks = Math.round(scrollProgress * TOTAL_TICKS)
-
   return (
     <aside
       ref={containerRef}
@@ -93,12 +184,11 @@ export function ScrollHUD({ onNavigate }) {
         <div
           style={{
             pointerEvents: 'all',
-            backgroundColor: 'rgba(5, 8, 14, 0.94)',
+            backgroundColor: 'rgba(5, 8, 14, 0.96)',
             border: '1px solid var(--color-border-accent)',
             borderRadius: 'var(--radius-lg)',
             padding: '14px',
-            backdropFilter: 'blur(20px)',
-            boxShadow: '0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 240, 255, 0.15)',
+            boxShadow: '0 15px 35px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 240, 255, 0.15)',
             display: 'flex',
             flexDirection: 'column',
             gap: '8px',
@@ -150,7 +240,7 @@ export function ScrollHUD({ onNavigate }) {
                   fontSize: 'var(--text-mono-label)',
                   cursor: 'pointer',
                   textAlign: 'left',
-                  transition: 'all 0.15s ease',
+                  transition: 'background-color 0.15s ease, color 0.15s ease',
                 }}
                 onMouseOver={(e) => {
                   if (!isCurrent) {
@@ -208,16 +298,15 @@ export function ScrollHUD({ onNavigate }) {
           onClick={() => setIsExpanded(!isExpanded)}
           style={{
             cursor: 'pointer',
-            backgroundColor: 'rgba(6, 9, 15, 0.88)',
+            backgroundColor: 'rgba(6, 9, 15, 0.94)',
             border: '1px solid var(--color-border-subtle)',
             borderRadius: 'var(--radius-full)',
             padding: '6px 14px',
-            backdropFilter: 'blur(16px)',
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
             boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)',
-            transition: 'all 0.2s ease',
+            transition: 'border-color 0.2s ease',
           }}
           onMouseOver={(e) => {
             e.currentTarget.style.borderColor = 'var(--color-border-accent)'
@@ -247,30 +336,30 @@ export function ScrollHUD({ onNavigate }) {
         {/* Circular Radar Scroll Wheel */}
         <div
           onClick={() => {
-            if (percentInt > 90) {
+            if (isNearBottom) {
               sound.play('warp')
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              if (onNavigate) onNavigate('hero')
+              else window.scrollTo({ top: 0, behavior: 'smooth' })
             } else {
               sound.play('click')
               setIsExpanded(!isExpanded)
             }
           }}
           onMouseEnter={() => sound.play('hover')}
-          title={percentInt > 90 ? 'Back to top' : 'Open Scene Navigator'}
+          title={isNearBottom ? 'Back to top' : 'Open Scene Navigator'}
           style={{
             position: 'relative',
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            backgroundColor: 'rgba(5, 8, 14, 0.92)',
+            backgroundColor: 'rgba(5, 8, 14, 0.96)',
             border: '1px solid var(--color-border-accent)',
             boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 240, 255, 0.1)',
-            backdropFilter: 'blur(20px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+            transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease',
           }}
           onMouseOver={(e) => {
             e.currentTarget.style.transform = 'scale(1.06)'
@@ -304,36 +393,35 @@ export function ScrollHUD({ onNavigate }) {
               stroke="rgba(255, 255, 255, 0.06)"
               strokeWidth="2.5"
             />
-            {/* Active Progress Glowing Stroke */}
+            {/* Active Progress Stroke (updated via ref) */}
             <circle
+              ref={progressCircleRef}
               cx="32"
               cy="32"
               r="26"
               fill="none"
-              stroke="var(--color-accent-cyan)"
+              stroke="#00f0ff"
               strokeWidth="2.5"
-              strokeDasharray={2 * Math.PI * 26}
-              strokeDashoffset={2 * Math.PI * 26 * (1 - scrollProgress)}
+              strokeDasharray={CIRCUMFERENCE}
+              strokeDashoffset={CIRCUMFERENCE}
               strokeLinecap="round"
-              style={{
-                filter: 'drop-shadow(0 0 4px var(--color-accent-cyan))',
-                transition: 'stroke-dashoffset 0.1s linear',
-              }}
             />
 
             {/* Segmented Radial Ticks */}
             {Array.from({ length: TOTAL_TICKS }).map((_, i) => {
               const angle = (i / TOTAL_TICKS) * 360
-              const isActive = i < activeTicks
               return (
                 <line
                   key={i}
+                  ref={(el) => {
+                    tickRefs.current[i] = el
+                  }}
                   x1="32"
                   y1="3"
                   x2="32"
                   y2="6"
                   transform={`rotate(${angle} 32 32)`}
-                  stroke={isActive ? 'var(--color-accent-cyan)' : 'rgba(255, 255, 255, 0.1)'}
+                  stroke="rgba(255, 255, 255, 0.1)"
                   strokeWidth="1.2"
                 />
               )
@@ -341,7 +429,7 @@ export function ScrollHUD({ onNavigate }) {
           </svg>
 
           {/* Center Digital Percentage Readout or Top Arrow */}
-          {percentInt > 94 ? (
+          {isNearBottom ? (
             <ArrowUp size={16} color="var(--color-accent-cyan)" />
           ) : (
             <div
@@ -354,6 +442,7 @@ export function ScrollHUD({ onNavigate }) {
               }}
             >
               <span
+                ref={percentTextRef}
                 style={{
                   fontSize: 'var(--text-mono-label)',
                   fontWeight: 800,
@@ -361,7 +450,7 @@ export function ScrollHUD({ onNavigate }) {
                   letterSpacing: '-0.02em',
                 }}
               >
-                {percentInt}%
+                {lastPercentRef.current}%
               </span>
               <span
                 style={{

@@ -7,6 +7,8 @@ export function Cursor() {
   const mousePos = useRef({ x: -100, y: -100 })
   const ringPos = useRef({ x: -100, y: -100 })
   const vel = useRef({ x: 0, y: 0 })
+  const visibleRef = useRef(false)
+  const hoverRef = useRef({ hovered: false, text: '' })
 
   const [state, setState] = useState({
     hovered: false,
@@ -17,69 +19,108 @@ export function Cursor() {
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return
 
-    const onMove = (e) => {
-      mousePos.current = { x: e.clientX, y: e.clientY }
-      if (!state.visible) setState((s) => ({ ...s, visible: true }))
-    }
+    let reqId = null
 
-    const onOver = (e) => {
-      const target = e.target
-      const card = target.closest('.project-card')
-      const clickable = target.closest('a, button, input, textarea, [role="button"]')
-
-      if (card) {
-        setState((s) => ({ ...s, hovered: true, text: 'VIEW ↗' }))
-      } else if (clickable) {
-        setState((s) => ({ ...s, hovered: true, text: '' }))
-      } else {
-        setState((s) => ({ ...s, hovered: false, text: '' }))
-      }
-    }
-
-    const onLeave = () => setState((s) => ({ ...s, visible: false }))
-    const onEnter = () => setState((s) => ({ ...s, visible: true }))
-
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mouseover', onOver)
-    document.addEventListener('mouseleave', onLeave)
-    document.addEventListener('mouseenter', onEnter)
-
-    let reqId
     const tick = () => {
       const dx = mousePos.current.x - ringPos.current.x
       const dy = mousePos.current.y - ringPos.current.y
 
-      vel.current.x = dx * 0.18
-      vel.current.y = dy * 0.18
+      vel.current.x = dx * 0.22
+      vel.current.y = dy * 0.22
 
       ringPos.current.x += vel.current.x
       ringPos.current.y += vel.current.y
 
-      const speed = Math.sqrt(vel.current.x ** 2 + vel.current.y ** 2)
-      const stretch = Math.min(speed * 0.015, 0.3)
-      const angle = Math.atan2(vel.current.y, vel.current.x) * (180 / Math.PI)
+      const speedSq = vel.current.x * vel.current.x + vel.current.y * vel.current.y
+      const speed = Math.sqrt(speedSq)
+      const stretch = Math.min(speed * 0.014, 0.28)
+      const angle = speed > 0.2 ? Math.atan2(vel.current.y, vel.current.x) * (180 / Math.PI) : 0
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0)`
       }
 
       if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch})`
+        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) rotate(${angle.toFixed(1)}deg) scale(${(1 + stretch).toFixed(3)}, ${(1 - stretch).toFixed(3)})`
+      }
+
+      // Stop RAF loop automatically once ring has settled to 0 idle CPU usage
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        ringPos.current.x = mousePos.current.x
+        ringPos.current.y = mousePos.current.y
+        if (ringRef.current) {
+          ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`
+        }
+        reqId = null
+        return
       }
 
       reqId = requestAnimationFrame(tick)
     }
 
-    reqId = requestAnimationFrame(tick)
+    const startLoop = () => {
+      if (reqId === null) {
+        reqId = requestAnimationFrame(tick)
+      }
+    }
+
+    const onMove = (e) => {
+      mousePos.current.x = e.clientX
+      mousePos.current.y = e.clientY
+      if (!visibleRef.current) {
+        visibleRef.current = true
+        ringPos.current.x = e.clientX
+        ringPos.current.y = e.clientY
+        setState((s) => (s.visible ? s : { ...s, visible: true }))
+      }
+      startLoop()
+    }
+
+    const onOver = (e) => {
+      const target = e.target
+      if (!target || typeof target.closest !== 'function') return
+      const card = target.closest('.project-card')
+      const clickable = target.closest('a, button, input, textarea, [role="button"]')
+
+      const nextHovered = Boolean(card || clickable)
+      const nextText = card ? 'VIEW ↗' : ''
+
+      if (
+        hoverRef.current.hovered !== nextHovered ||
+        hoverRef.current.text !== nextText
+      ) {
+        hoverRef.current = { hovered: nextHovered, text: nextText }
+        setState((s) => ({ ...s, hovered: nextHovered, text: nextText }))
+      }
+    }
+
+    const onLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false
+        setState((s) => (s.visible ? { ...s, visible: false } : s))
+      }
+    }
+
+    const onEnter = () => {
+      if (!visibleRef.current) {
+        visibleRef.current = true
+        setState((s) => (s.visible ? s : { ...s, visible: true }))
+      }
+    }
+
+    window.addEventListener('mousemove', onMove, { passive: true })
+    window.addEventListener('mouseover', onOver, { passive: true })
+    document.addEventListener('mouseleave', onLeave, { passive: true })
+    document.addEventListener('mouseenter', onEnter, { passive: true })
 
     return () => {
-      cancelAnimationFrame(reqId)
+      if (reqId !== null) cancelAnimationFrame(reqId)
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mouseover', onOver)
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mouseenter', onEnter)
     }
-  }, [state.visible])
+  }, [])
 
   if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
     return null
@@ -100,13 +141,13 @@ export function Cursor() {
           marginLeft: '-4px',
           marginTop: '-4px',
           borderRadius: '50%',
-          backgroundColor: text ? '#3b82f6' : '#ffffff',
+          backgroundColor: text ? '#3b82f6' : '#00f0ff',
           pointerEvents: 'none',
           zIndex: 99998,
           opacity: visible ? (hovered ? 0.35 : 1) : 0,
           transition: 'opacity 0.2s ease, background-color 0.2s ease',
-          mixBlendMode: text ? 'normal' : 'difference',
-          boxShadow: text ? '0 0 12px #3b82f6' : 'none',
+          boxShadow: text ? '0 0 12px #3b82f6' : '0 0 8px rgba(0, 240, 255, 0.7)',
+          willChange: 'transform',
         }}
       />
 
@@ -131,14 +172,15 @@ export function Cursor() {
             : hovered
             ? 'rgba(255, 255, 255, 0.08)'
             : 'transparent',
-          boxShadow: text ? '0 0 25px rgba(59, 130, 246, 0.45)' : 'none',
+          boxShadow: text ? '0 0 20px rgba(59, 130, 246, 0.4)' : 'none',
           pointerEvents: 'none',
           zIndex: 99997,
           opacity: visible ? 1 : 0,
-          transition: 'width 0.22s ease-out, height 0.22s ease-out, margin 0.22s ease-out, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease',
+          transition: 'width 0.22s ease-out, height 0.22s ease-out, margin 0.22s ease-out, border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          willChange: 'transform',
         }}
       >
         {text && (

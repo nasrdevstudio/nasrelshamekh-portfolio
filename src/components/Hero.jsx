@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Terminal, Shield, Cpu, Activity, CornerDownRight } from 'lucide-react'
 import { sound } from '../utils/soundEngine'
+import { PROJECTS } from './ProjectShowcase'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -452,7 +453,7 @@ export function Hero({ onNavigate, isRevealing = false }) {
                 }}
               >
                 <div style={{ color: '#ffffff', fontSize: '0.96rem', fontWeight: 800 }}>
-                  06
+                  {String(PROJECTS.length).padStart(2, '0')}
                 </div>
                 <div style={{ color: '#64748b', fontSize: '0.62rem' }}>SHIPPED APPS</div>
               </div>
