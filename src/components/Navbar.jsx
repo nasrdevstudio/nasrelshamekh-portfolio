@@ -108,25 +108,24 @@ export function Navbar({ onNavigate }) {
             flexShrink: 0,
           }}
         >
-          <div
+          <img
+            src="/logo.svg"
+            alt=""
+            width={34}
+            height={34}
+            decoding="async"
+            draggable={false}
+            aria-hidden="true"
             style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: 'var(--radius-md)',
-              background: 'linear-gradient(135deg, var(--color-accent-cyan) 0%, #3b82f6 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontFamily: 'var(--font-display)',
-              fontWeight: 800,
-              fontSize: 'var(--text-body-sm)',
-              color: '#040508',
-              boxShadow: '0 0 14px rgba(0, 240, 255, 0.5)',
+              width: '34px',
+              height: '34px',
+              borderRadius: '50%',
+              objectFit: 'contain',
               flexShrink: 0,
+              filter: 'drop-shadow(0 0 8px rgba(0, 240, 255, 0.35))',
+              userSelect: 'none',
             }}
-          >
-            NE
-          </div>
+          />
 
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>

@@ -252,21 +252,27 @@ export function Hero({ onNavigate, isRevealing = false }) {
                 <div
                   style={{
                     position: 'relative',
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '10px',
+                    width: '46px',
+                    height: '46px',
+                    borderRadius: '50%',
                     overflow: 'hidden',
-                    border: '1.5px solid rgba(0, 240, 255, 0.5)',
-                    boxShadow: '0 0 12px rgba(0, 240, 255, 0.3)',
+                    flexShrink: 0,
+                    boxShadow: '0 0 14px rgba(0, 240, 255, 0.3)',
                   }}
                 >
                   <img
-                    src="/nasr-icon.png"
-                    alt="Nasr Elshamekh"
+                    src="/logo.svg"
+                    alt="NasrDev logo"
+                    width={46}
+                    height={46}
+                    decoding="async"
+                    draggable={false}
                     style={{
                       width: '100%',
                       height: '100%',
-                      objectFit: 'cover',
+                      objectFit: 'contain',
+                      display: 'block',
+                      userSelect: 'none',
                     }}
                   />
                 </div>

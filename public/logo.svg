@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Deep Midnight Sapphire Disc Base -->
+    <radialGradient id="nd-disc-bg" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#0C204C" />
+      <stop offset="52%" stop-color="#061024" />
+      <stop offset="100%" stop-color="#030814" />
+    </radialGradient>
+
+    <!-- Central Royal Blue Backlight behind ND -->
+    <radialGradient id="nd-center-glow" cx="52%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#0A5BFF" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#0739B8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#040B1A" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Outer Luminous Sapphire Ring -->
+    <linearGradient id="nd-ring-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#6CE2FF" />
+      <stop offset="32%" stop-color="#22ADFF" />
+      <stop offset="72%" stop-color="#0A7BFF" />
+      <stop offset="100%" stop-color="#0450E8" />
+    </linearGradient>
+
+    <!-- White Metallic N Gradient -->
+    <linearGradient id="nd-n-grad" x1="15%" y1="10%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="42%" stop-color="#F1F6FF" />
+      <stop offset="56%" stop-color="#FFFFFF" />
+      <stop offset="82%" stop-color="#DCE9FF" />
+      <stop offset="100%" stop-color="#F7FAFF" />
+    </linearGradient>
+
+    <!-- Bottom-left metallic bevel facet on N -->
+    <linearGradient id="nd-n-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3574DA" />
+      <stop offset="100%" stop-color="#173D8C" />
+    </linearGradient>
+
+    <!-- 3D Curved Blue Ribbon Fold connecting N -> D -->
+    <linearGradient id="nd-fold-grad" x1="10%" y1="100%" x2="90%" y2="0%">
+      <stop offset="0%" stop-color="#3EC5FF" />
+      <stop offset="38%" stop-color="#0D75F5" />
+      <stop offset="78%" stop-color="#0744B8" />
+      <stop offset="100%" stop-color="#042C7D" />
+    </linearGradient>
+
+    <!-- Vibrant Electric Sapphire D Ribbon Gradient -->
+    <linearGradient id="nd-d-grad" x1="88%" y1="12%" x2="18%" y2="94%">
+      <stop offset="0%" stop-color="#76E4FF" />
+      <stop offset="28%" stop-color="#2CB8FF" />
+      <stop offset="65%" stop-color="#0A84FF" />
+      <stop offset="100%" stop-color="#0560EA" />
+    </linearGradient>
+
+    <!-- Crisp Specular Rim Highlight on D -->
+    <linearGradient id="nd-d-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B0F1FF" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#56D4FF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Soft Drop Shadow for ND depth -->
+    <filter id="nd-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000510" flood-opacity="0.7" />
+    </filter>
+
+    <clipPath id="nd-n-clip">
+      <path d="M 27 24 L 216 185 L 216 74 C 216 55 222 38 232 24 L 263 52 L 263 290 L 76 132 L 76 290 L 27 290 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Circular Badge Disc -->
+  <circle cx="256" cy="256" r="244" fill="url(#nd-disc-bg)" />
+  <circle cx="256" cy="256" r="236" fill="url(#nd-center-glow)" />
+
+  <!-- Subtle Inner Edge Depth Ring -->
+  <circle cx="256" cy="256" r="228" stroke="#1898FF" stroke-opacity="0.18" stroke-width="6" />
+
+  <!-- Main Outer Luminous Sapphire Ring -->
+  <circle cx="256" cy="256" r="238" stroke="url(#nd-ring-grad)" stroke-width="18" />
+
+  <!-- Exact ND Monogram (mapped from 540x315 reference centered in 512x512 badge) -->
+  <g transform="translate(67.2 146.5) scale(0.692)" filter="url(#nd-shadow)">
+    <!-- Subtle inner shadow under N->D fold -->
+    <path d="M 263 52 L 300 84 L 263 130 Z" fill="#02143B" opacity="0.65" />
+
+    <!-- Left White Metallic N -->
+    <path
+      d="M 27 24 L 216 185 L 216 74 C 216 55 222 38 232 24 L 263 52 L 263 290 L 76 132 L 76 290 L 27 290 Z"
+      fill="url(#nd-n-grad)"
+    />
+
+    <!-- N Metallic Highlights, Bottom-Left Blue Bevel, and Top-Right 3D Blue Ribbon Fold -->
+    <g clip-path="url(#nd-n-clip)">
+      <!-- Diagonal subtle metallic sheen across N -->
+      <polygon points="0,120 280,-10 280,55 0,185" fill="#FFFFFF" opacity="0.55" />
+      <polygon points="20,255 290,115 290,165 20,305" fill="#B8D4FF" opacity="0.35" />
+
+      <!-- Bottom-left royal blue metallic facet -->
+      <polygon points="27,238 77,290 27,290" fill="url(#nd-n-bevel)" />
+
+      <!-- Top-right curved blue ribbon fold transitioning N into D -->
+      <path d="M 212 72 C 215 52 221 36 232 22 L 266 52 L 266 112 L 212 72 Z" fill="url(#nd-fold-grad)" />
+      <!-- Crisp cyan edge highlight along the lower crease of the blue fold -->
+      <path d="M 214 71 L 265 109" stroke="#6CE2FF" stroke-width="3" opacity="0.7" />
+    </g>
+
+    <!-- Right Electric Sapphire Ribbon D -->
+    <path
+      d="M 232 24
+         L 354 24
+         C 452 24 519 78 519 158
+         C 519 237 452 289 356 289
+         L 291 289
+         L 362 186
+         L 352 229
+         L 360 229
+         C 418 229 456 202 456 158
+         C 456 112 418 84 358 84
+         L 300 84
+         Z"
+      fill="url(#nd-d-grad)"
+    />
+
+    <!-- Crisp Specular Highlight along D's top-right curve & inner blade tip -->
+    <path
+      d="M 236 26 L 354 26 C 450 26 516 79 516 158"
+      stroke="url(#nd-d-rim)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M 294 286 L 360 190"
+      stroke="#7CE6FF"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      opacity="0.75"
+    />
+  </g>
+</svg>

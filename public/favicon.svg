@@ -1,1 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Deep Midnight Sapphire Disc Base -->
+    <radialGradient id="nd-disc-bg" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#0C204C" />
+      <stop offset="52%" stop-color="#061024" />
+      <stop offset="100%" stop-color="#030814" />
+    </radialGradient>
+
+    <!-- Central Royal Blue Backlight behind ND -->
+    <radialGradient id="nd-center-glow" cx="52%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#0A5BFF" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#0739B8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#040B1A" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Outer Luminous Sapphire Ring -->
+    <linearGradient id="nd-ring-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#6CE2FF" />
+      <stop offset="32%" stop-color="#22ADFF" />
+      <stop offset="72%" stop-color="#0A7BFF" />
+      <stop offset="100%" stop-color="#0450E8" />
+    </linearGradient>
+
+    <!-- White Metallic N Gradient -->
+    <linearGradient id="nd-n-grad" x1="15%" y1="10%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="42%" stop-color="#F1F6FF" />
+      <stop offset="56%" stop-color="#FFFFFF" />
+      <stop offset="82%" stop-color="#DCE9FF" />
+      <stop offset="100%" stop-color="#F7FAFF" />
+    </linearGradient>
+
+    <!-- Bottom-left metallic bevel facet on N -->
+    <linearGradient id="nd-n-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3574DA" />
+      <stop offset="100%" stop-color="#173D8C" />
+    </linearGradient>
+
+    <!-- 3D Curved Blue Ribbon Fold connecting N -> D -->
+    <linearGradient id="nd-fold-grad" x1="10%" y1="100%" x2="90%" y2="0%">
+      <stop offset="0%" stop-color="#3EC5FF" />
+      <stop offset="38%" stop-color="#0D75F5" />
+      <stop offset="78%" stop-color="#0744B8" />
+      <stop offset="100%" stop-color="#042C7D" />
+    </linearGradient>
+
+    <!-- Vibrant Electric Sapphire D Ribbon Gradient -->
+    <linearGradient id="nd-d-grad" x1="88%" y1="12%" x2="18%" y2="94%">
+      <stop offset="0%" stop-color="#76E4FF" />
+      <stop offset="28%" stop-color="#2CB8FF" />
+      <stop offset="65%" stop-color="#0A84FF" />
+      <stop offset="100%" stop-color="#0560EA" />
+    </linearGradient>
+
+    <!-- Crisp Specular Rim Highlight on D -->
+    <linearGradient id="nd-d-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B0F1FF" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#56D4FF" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Soft Drop Shadow for ND depth -->
+    <filter id="nd-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000510" flood-opacity="0.7" />
+    </filter>
+
+    <clipPath id="nd-n-clip">
+      <path d="M 27 24 L 216 185 L 216 74 C 216 55 222 38 232 24 L 263 52 L 263 290 L 76 132 L 76 290 L 27 290 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Circular Badge Disc -->
+  <circle cx="256" cy="256" r="244" fill="url(#nd-disc-bg)" />
+  <circle cx="256" cy="256" r="236" fill="url(#nd-center-glow)" />
+
+  <!-- Subtle Inner Edge Depth Ring -->
+  <circle cx="256" cy="256" r="228" stroke="#1898FF" stroke-opacity="0.18" stroke-width="6" />
+
+  <!-- Main Outer Luminous Sapphire Ring -->
+  <circle cx="256" cy="256" r="238" stroke="url(#nd-ring-grad)" stroke-width="18" />
+
+  <!-- Exact ND Monogram (mapped from 540x315 reference centered in 512x512 badge) -->
+  <g transform="translate(67.2 146.5) scale(0.692)" filter="url(#nd-shadow)">
+    <!-- Subtle inner shadow under N->D fold -->
+    <path d="M 263 52 L 300 84 L 263 130 Z" fill="#02143B" opacity="0.65" />
+
+    <!-- Left White Metallic N -->
+    <path
+      d="M 27 24 L 216 185 L 216 74 C 216 55 222 38 232 24 L 263 52 L 263 290 L 76 132 L 76 290 L 27 290 Z"
+      fill="url(#nd-n-grad)"
+    />
+
+    <!-- N Metallic Highlights, Bottom-Left Blue Bevel, and Top-Right 3D Blue Ribbon Fold -->
+    <g clip-path="url(#nd-n-clip)">
+      <!-- Diagonal subtle metallic sheen across N -->
+      <polygon points="0,120 280,-10 280,55 0,185" fill="#FFFFFF" opacity="0.55" />
+      <polygon points="20,255 290,115 290,165 20,305" fill="#B8D4FF" opacity="0.35" />
+
+      <!-- Bottom-left royal blue metallic facet -->
+      <polygon points="27,238 77,290 27,290" fill="url(#nd-n-bevel)" />
+
+      <!-- Top-right curved blue ribbon fold transitioning N into D -->
+      <path d="M 212 72 C 215 52 221 36 232 22 L 266 52 L 266 112 L 212 72 Z" fill="url(#nd-fold-grad)" />
+      <!-- Crisp cyan edge highlight along the lower crease of the blue fold -->
+      <path d="M 214 71 L 265 109" stroke="#6CE2FF" stroke-width="3" opacity="0.7" />
+    </g>
+
+    <!-- Right Electric Sapphire Ribbon D -->
+    <path
+      d="M 232 24
+         L 354 24
+         C 452 24 519 78 519 158
+         C 519 237 452 289 356 289
+         L 291 289
+         L 362 186
+         L 352 229
+         L 360 229
+         C 418 229 456 202 456 158
+         C 456 112 418 84 358 84
+         L 300 84
+         Z"
+      fill="url(#nd-d-grad)"
+    />
+
+    <!-- Crisp Specular Highlight along D's top-right curve & inner blade tip -->
+    <path
+      d="M 236 26 L 354 26 C 450 26 516 79 516 158"
+      stroke="url(#nd-d-rim)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M 294 286 L 360 190"
+      stroke="#7CE6FF"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      opacity="0.75"
+    />
+  </g>
+</svg>
