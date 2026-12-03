@@ -378,7 +378,7 @@ export function ContactSection({ onScrollTop }) {
             {/* Social & Direct Channels */}
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <a
-                href="https://github.com/nasrelshamekh"
+                href="https://github.com/nasrdevstudio"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => sound.play('click')}

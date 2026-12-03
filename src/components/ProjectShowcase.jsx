@@ -203,7 +203,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
 }`,
     mockupType: 'store',
     liveUrl: 'https://nexora-app-seven.vercel.app/',
-    githubUrl: 'https://github.com/nasrelshamekh/Nexora-Store',
+    githubUrl: 'https://github.com/nasrdevstudio/Nexora-Store',
   },
   {
     id: 'circlehub',
@@ -298,7 +298,7 @@ public class HubController(IHubService hubService) : ControllerBase
 }`,
     mockupType: 'community',
     liveUrl: 'https://circle-hub-nu.vercel.app',
-    githubUrl: 'https://github.com/nasrelshamekh/CircleHub',
+    githubUrl: 'https://github.com/nasrdevstudio/CircleHub',
   },
   {
     id: 'circlehub-mobile',
@@ -391,8 +391,8 @@ const mutation = useMutation({
   onError: (err, newPost, ctx) => queryClient.setQueryData(['feed'], ctx.previous)
 });`,
     mockupType: 'mobile',
-    liveUrl: 'https://github.com/nasrelshamekh/circlehub-mobile',
-    githubUrl: 'https://github.com/nasrelshamekh/circlehub-mobile',
+    liveUrl: 'https://github.com/nasrdevstudio/circlehub-mobile',
+    githubUrl: 'https://github.com/nasrdevstudio/circlehub-mobile',
   },
   {
     id: 'nexify',
@@ -481,7 +481,7 @@ useGSAP(() => {
 }, [activeFeed]);`,
     mockupType: 'social',
     liveUrl: 'https://nexify-kappa.vercel.app',
-    githubUrl: 'https://github.com/nasrelshamekh/Nexify',
+    githubUrl: 'https://github.com/nasrdevstudio/Nexify',
   },
   {
     id: 'earnings',
@@ -570,7 +570,7 @@ export function calculateRemuneration(hours: number, rateCents: number, taxRate:
 }`,
     mockupType: 'calculator',
     liveUrl: 'https://earningscalculator-app.vercel.app',
-    githubUrl: 'https://github.com/nasrelshamekh/Earnings-Tracker',
+    githubUrl: 'https://github.com/nasrdevstudio/Earnings-Tracker',
   },
   {
     id: 'weather',
@@ -658,7 +658,7 @@ export async function fetchCityTelemetry(query: string, signal: AbortSignal) {
 }`,
     mockupType: 'weather',
     liveUrl: 'https://weather-app-ten-tau-49.vercel.app',
-    githubUrl: 'https://github.com/nasrelshamekh/Weather-App',
+    githubUrl: 'https://github.com/nasrdevstudio/Weather-App',
   },
 ]
 

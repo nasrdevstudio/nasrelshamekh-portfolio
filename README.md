@@ -17,10 +17,10 @@
 - **Dr. Norhan Yahia Clinic**: [drnorhanyahia.com](https://drnorhanyahia.com) — *Paid Client Delivery · Bilingual (EN/AR) Statically Prerendered React 19 + TypeScript + Cloudflare Workers Static Assets*
 
 ### Personal & Open-Source Builds
-- **Portfolio**: [nasrelshamekh.vercel.app](https://github.com/nasrelshamekh/Portfolio)
+- **Portfolio**: [nasrelshamekh.vercel.app](https://github.com/nasrdevstudio/Portfolio)
 - **CircleHub**: [circle-hub-nu.vercel.app](https://circle-hub-nu.vercel.app) — *React + ASP.NET Core (.NET 10) + MySQL*
 - **Nexora Store**: [nexora-app-seven.vercel.app](https://nexora-app-seven.vercel.app/) — *TypeScript + React E-Commerce Engine*
-- **CircleHub Mobile**: [github.com/nasrelshamekh/circlehub-mobile](https://github.com/nasrelshamekh/circlehub-mobile) — *Expo Router + NativeWind*
+- **CircleHub Mobile**: [github.com/nasrdevstudio/circlehub-mobile](https://github.com/nasrdevstudio/circlehub-mobile) — *Expo Router + NativeWind*
 - **Nexify**: [nexify-kappa.vercel.app](https://nexify-kappa.vercel.app) — *Social Media Application*
 - **Earnings & Spendings Suite**: [earningscalculator-app.vercel.app](https://earningscalculator-app.vercel.app) — *Fintech Utilities*
 - **Global Weather App**: [weather-app-ten-tau-49.vercel.app](https://weather-app-ten-tau-49.vercel.app) — *Meteorological REST Client*
@@ -62,7 +62,7 @@ Procedurally synthesized audio effects generated in real-time via the Web Audio 
 
 ```bash
 # Clone the repository
-git clone https://github.com/nasrelshamekh/nasrelshamekh-portfolio.git
+git clone https://github.com/nasrdevstudio/nasrelshamekh-portfolio.git
 
 # Navigate into the project
 cd nasrelshamekh-portfolio

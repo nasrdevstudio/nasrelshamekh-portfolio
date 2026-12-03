@@ -60,7 +60,7 @@ export function TerminalHUD() {
       case 'contact':
         newLogs.push({
           type: 'out',
-          text: 'CHANNELS:\n • Email:    nasrelshamekh@gmail.com\n • WhatsApp: +20 111 190 7478\n • LinkedIn: https://www.linkedin.com/in/nasr-elshamekh-b05561294/\n • GitHub:   https://github.com/nasrelshamekh\n • Location: Alexandria, Egypt (UTC+3)\n • Status:   Available for Senior Roles & Contracts',
+          text: 'CHANNELS:\n • Email:    nasrelshamekh@gmail.com\n • WhatsApp: +20 111 190 7478\n • LinkedIn: https://www.linkedin.com/in/nasr-elshamekh-b05561294/\n • GitHub:   https://github.com/nasrdevstudio\n • Location: Alexandria, Egypt (UTC+3)\n • Status:   Available for Senior Roles & Contracts',
         })
         break
       case 'clear':
