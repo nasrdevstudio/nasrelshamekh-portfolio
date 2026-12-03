@@ -292,6 +292,46 @@ button, a {
   outline-offset: 2px;
 }
 
+.nav-studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid var(--color-border-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-cyan);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-studio-pill:hover {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--color-accent-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+}
+
+.nav-studio-pill:focus-visible,
+.colophon-studio-link:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 2px;
+}
+
+.colophon-studio-link {
+  color: var(--color-accent-cyan);
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.colophon-studio-link:hover {
+  color: #ffffff;
+}
+
 /* Responsive Actions Helper */
 @media (max-width: 540px) {
   .hero-actions-responsive {

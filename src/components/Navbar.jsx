@@ -229,8 +229,21 @@ export function Navbar({ onNavigate }) {
           })}
         </nav>
 
-        {/* Right: Actions, Audio, Dossier & Mobile Hamburger */}
+        {/* Right: Actions, Studio Cross-Link, Audio & Mobile Hamburger */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+          {/* Direct Cross-Link to Apex Studio Domain */}
+          <a
+            href="https://nasrdev.com/"
+            target="_blank"
+            rel="me noopener noreferrer"
+            onClick={() => sound.play('click')}
+            onMouseEnter={() => sound.play('hover')}
+            className="nav-studio-pill nav-hide-phone"
+            title="Need a website, online store, or app? Visit NasrDev Studio"
+          >
+            <span>NASRDEV.COM ↗</span>
+          </a>
+
           {/* Tactile Audio Toggle */}
           <button
             onClick={handleToggleAudio}
@@ -384,8 +397,8 @@ export function Navbar({ onNavigate }) {
             })}
           </div>
 
-          {/* Mobile Direct Action Button */}
-          <div style={{ borderTop: '1px solid var(--color-border-subtle)', paddingTop: '12px' }}>
+          {/* Mobile Direct Action Buttons */}
+          <div style={{ borderTop: '1px solid var(--color-border-subtle)', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <button
               onClick={() => handleNavClick('contact')}
               className="btn-core-primary"
@@ -398,6 +411,27 @@ export function Navbar({ onNavigate }) {
             >
               <span>START A CONVERSATION ↗</span>
             </button>
+            <a
+              href="https://nasrdev.com/"
+              target="_blank"
+              rel="me noopener noreferrer"
+              onClick={() => {
+                sound.play('click')
+                setMobileMenuOpen(false)
+              }}
+              className="btn-core-secondary"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                fontSize: 'var(--text-mono-micro)',
+                padding: '11px 12px',
+                borderColor: 'var(--color-border-accent)',
+                color: 'var(--color-accent-cyan)',
+                background: 'rgba(0, 240, 255, 0.06)',
+              }}
+            >
+              <span>NEED A WEBSITE OR APP? VISIT NASRDEV STUDIO ↗</span>
+            </a>
           </div>
         </div>
       )}

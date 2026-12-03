@@ -677,6 +677,65 @@ export function ContactSection({ onScrollTop }) {
           </div>
         </div>
 
+        {/* Commercial Studio Cross-Link Strip (Subdomain -> Apex Authority Bridge) */}
+        <div
+          className="hud-card"
+          style={{
+            padding: 'clamp(18px, 2.8vw, 28px)',
+            marginBottom: '48px',
+            background: 'linear-gradient(135deg, rgba(0, 240, 255, 0.06) 0%, rgba(59, 130, 246, 0.06) 100%)',
+            border: '1px solid rgba(0, 240, 255, 0.25)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px',
+          }}
+        >
+          <div style={{ maxWidth: '640px' }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 'var(--text-mono-micro)',
+                color: 'var(--color-accent-cyan)',
+                letterSpacing: '0.12em',
+                marginBottom: '6px',
+                fontWeight: 700,
+              }}
+            >
+              CLIENT PROJECTS &amp; STUDIO // NASRDEV.COM
+            </div>
+            <div
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: 'clamp(0.95rem, 1.4vw, 1.05rem)',
+                color: 'var(--color-text-high)',
+                fontWeight: 600,
+                lineHeight: 1.5,
+              }}
+            >
+              Need a custom website, online store, web app, or mobile app for your business?
+            </div>
+          </div>
+
+          <a
+            href="https://nasrdev.com/"
+            target="_blank"
+            rel="me noopener noreferrer"
+            onClick={() => sound.play('click')}
+            onMouseEnter={() => sound.play('hover')}
+            className="btn-core-secondary"
+            style={{
+              borderColor: 'var(--color-accent-cyan)',
+              color: 'var(--color-accent-cyan)',
+              backgroundColor: 'rgba(0, 240, 255, 0.08)',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            VISIT NASRDEV STUDIO ↗
+          </a>
+        </div>
+
         {/* Bottom Colophon Bar */}
         {/* --- Global System Terminal Footer --- */}
         <div
@@ -702,6 +761,16 @@ export function ContactSection({ onScrollTop }) {
             <span style={{ width: '6px', height: '6px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--color-accent-emerald)', display: 'inline-block' }} />
             <span>ALEXANDRIA, EGYPT (UTC+3) // REACT 19 + .NET 10</span>
           </div>
+          <a
+            href="https://nasrdev.com/"
+            target="_blank"
+            rel="me noopener noreferrer"
+            onClick={() => sound.play('click')}
+            onMouseEnter={() => sound.play('hover')}
+            className="colophon-studio-link"
+          >
+            NASRDEV STUDIO (NASRDEV.COM) ↗
+          </a>
         </div>
       </div>
     </footer>
